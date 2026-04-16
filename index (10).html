@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang!</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffe6e6;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        #main-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            transition: transform 0.3s;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 10px; }
+        p { color: #555; line-height: 1.6; }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #ff758f; transform: scale(1.05); }
+
+        /* Flower Animation */
+        .flower {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Slider Styles */
+        #slider-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        #final-message {
+            display: none;
+            font-size: 2rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <img src="https://uploads.onecompiler.io/44jphb2ba/44jqx264g/IMG-20251107-WA0066.jpg" alt="Foto Kamu" class="profile-img">
+        <div id="content">
+            <h1 id="title">Halo Cantik! ❤️</h1>
+            <p id="text">Ada yang lagi ulang tahun nih... Tapi kok gak bilang-bilang?</p>
+            <button onclick="step1()">klik Sayangg!</button>
+        </div>
+
+        <div id="slider-container">
+            <p>Seberapa sayang kamu sama aku? (Geser ke 1000%)</p>
+            <input type="range" id="loveSlider" min="0" max="1000" value="0" oninput="checkSlider(this.value)">
+            <p><span id="sliderVal">0</span>%</p>
+        </div>
+
+        <div id="final-message">
+            I LOVE YOU 1000%! 🌸✨
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const content = document.getElementById('content');
+        const title = document.getElementById('title');
+        const text = document.getElementById('text');
+        
+        async function step1() {
+            await Swal.fire("Ciee...", "Ciee yang makin tua...", "info");
+            title.innerText = "Happy Birthday Sayang! 🎉";
+            text.innerText = "Sebelum dapet kado, aku mau tanya-tanya dulu ya. Harus jujur Sayang!";
+            content.innerHTML = `<button onclick="step2()">Iya-iya, apa?</button>`;
+        }
+
+        async function step2() {
+            const { value: bahagia } = await Swal.fire({
+                title: 'Pertanyaan Serius',
+                text: "Kamu bahagia gak sih sama aku?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Bahagia Banget!',
+                cancelButtonText: 'Biasa aja'
+            });
+
+            if (bahagia) {
+                step3();
+            } else {
+                await Swal.fire("Ngeselin ya!", "Gak boleh jujur-jujur banget kenapa sih! Ulangi!", "error");
+                step2();
+            }
+        }
+
+        async function step3() {
+            const { value: kado } = await Swal.fire({
+                title: 'Mau kado apa sayangkuuu?',
+                input: 'text',
+                inputPlaceholder: 'Sebutin aja, mumpung aku lagi baik...',
+                confirmButtonText: 'Minta ini!'
+            });
+
+            const { value: tempat } = await Swal.fire({
+                title: 'Mau ngedate di mana?',
+                input: 'select',
+                inputOptions: {
+                    'Makan Romantis': 'Muncak bareng',
+                    'Nonton Film': 'Nonton Film',
+                    'Keliling Kota': 'Keliling Kota',
+                    'Ke Pelaminan': 'Ke Pelaminan (Ciee)'
+                },
+                inputPlaceholder: 'Pilih tempatnya',
+                confirmButtonText: 'Gas!'
+            });
+
+            if (kado && tempat) {
+                await Swal.fire("Oke!", `Jadi mau ${kado} dan perginya ke ${tempat} ya? tapi ada syaratnya, harus peluk yang lamaaa bangetttt`, "success");
+                startSlider();
+            }
+        }
+
+        function startSlider() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('slider-container').style.display = 'block';
+        }
+
+        function checkSlider(val) {
+            document.getElementById('sliderVal').innerText = val;
+            if (val >= 1000) {
+                createFlowers();
+                document.getElementById('slider-container').style.display = 'none';
+                document.getElementById('final-message').style.display = 'block';
+                Swal.fire("HAPPY BIRTHDAY!", "Semoga bahagia terus bareng aku ya! ❤️", "success");
+            }
+        }
+
+        function createFlowers() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.classList.add('flower');
+                    flower.innerText = ['🌸', '🌺', '🌹', '🌻', '❤️'][Math.floor(Math.random() * 5)];
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    flower.style.opacity = Math.random();
+                    document.body.appendChild(flower);
+                    
+                    // Remove flower after animation
+                    setTimeout(() => flower.remove(), 5000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
